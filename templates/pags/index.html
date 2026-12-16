@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Prueba</title>
+</head>
+<body>
+  {% if usuario %}
+    <p>Hola {{ usuario.nombre }} ({{ usuario.email }})</p>
+    <form action="{{ url_for('auth.logout') }}" method="post">
+      <button>Cerrar sesión</button>
+    </form>
+
+    {% if error %}
+      <p>Error de base de datos: {{ error }}</p>
+    {% else %}
+      <p>Conexión a la base de datos OK</p>
+    {% endif %}
+
+    <h3>Mis grupos</h3>
+    <ul>
+      {% for codigo in grupos %}
+        <li>{{ codigo }}</li>
+      {% else %}
+        <li>Todavía no tienes grupos</li>
+      {% endfor %}
+    </ul>
+
+    <form action="{{ url_for('crear_grupo') }}" method="post">
+      <input type="password" name="password" placeholder="Contraseña del grupo" minlength="6" required>
+      <button>Crear grupo</button>
+    </form>
+  {% else %}
+    <a href="{{ url_for('auth.login') }}">Entrar con Google</a>
+  {% endif %}
+</body>
+</html>

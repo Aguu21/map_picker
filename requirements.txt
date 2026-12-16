@@ -1,0 +1,5 @@
+flask
+supabase
+authlib
+requests
+python-dotenv
