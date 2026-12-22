@@ -83,7 +83,7 @@ def _puede_ver(lugar, email):
 
 
 def crear_lugar(codigo, email, nombre, latitud, longitud,
-                visibilidad="todos", visible_para=None, estado="por_visitar"):
+                visibilidad="todos", visible_para=None, estado="por_visitar", emoji=""):
     _exigir_miembro(codigo, email)
     if not nombre.strip():
         raise ValueError("El lugar necesita un nombre")
@@ -105,9 +105,17 @@ def crear_lugar(codigo, email, nombre, latitud, longitud,
         "visible_para": visible_para,
         "creado_por": email.lower(),
         "estado": estado,
+        "emoji": emoji,
     }).execute()
     return res.data[0]
 
+def actualizar_emoji_lugar(lugar_id, email, emoji):
+    """Actualiza el emoji de un lugar. Solo el creador puede hacerlo."""
+    lugar = _obtener_lugar(lugar_id, email) # Valida permisos
+    if lugar["creado_por"] != email.lower():
+        raise PermissionError("Solo quien creó el lugar puede editar el icono")
+    
+    _tabla("lugares").update({"emoji": emoji}).eq("id", lugar_id).execute()
 
 def listar_lugares(codigo, email):
     """Devuelve solo los lugares que este usuario puede ver."""
@@ -184,6 +192,7 @@ def lugares_del_grupo_con_estado(codigo_grupo, email):
             "creado_por": l["creado_por"],
             "estado": est["estado"] if est else (l.get("estado") or "por_visitar"),
             "marcado_para_todos": bool(est["marcado_para_todos"]) if est else False,
+            "emoji": l.get("emoji", ""),  # 🆕 AGREGAR ESTA LÍNEA
         })
     return out
 

@@ -27,7 +27,7 @@
   <div id="mapa">
     <!-- 🆕 BARRA LATERAL DESPLEGABLE -->
     <aside id="sidebar-ubicaciones" class="sidebar-cerrada">
-      <div class="sidebar-header" onclick="toggleSidebar()">
+      <div class="sidebar-header" onclick="toggleSidebar(event)">
         <span>Ubicaciones</span>
         <span id="sidebar-toggle-icon">+</span>
       </div>
@@ -47,6 +47,7 @@
     <p class="popup-horario"></p>
     <div class="popup-acciones">
       <button class="btn-agregar">Agregar al grupo</button>
+      <button class="btn-editar-emoji" style="display: none;">Editar icono</button>
     </div>
   </div>
 </template>
@@ -69,6 +70,24 @@
     </label>
   </div>
 </template>
+<!-- Modal Selector de Emojis -->
+<div id="modal-emojis" class="modal-overlay" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3 id="modal-lugar-nombre">Nombre del lugar</h3>
+      <p id="modal-lugar-direccion" class="modal-direccion">Dirección</p>
+      <button class="modal-close" onclick="cerrarModalEmojis()">✕</button>
+    </div>
+    
+    <div class="modal-body">
+      <input type="text" id="emoji-buscador" class="emoji-input" placeholder="Buscar emoji (ej: casa, comida, 🏠)..." autocomplete="off"/>
+      
+      <div class="emoji-grilla" id="emoji-grilla">
+        <!-- Se llena con JS -->
+      </div>
+    </div>
+  </div>
+</div>
 {% endblock %}
 
 {% block scripts %}

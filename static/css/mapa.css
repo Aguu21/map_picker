@@ -8,15 +8,20 @@
 #barra-superior {
   display: flex;
   gap: 10px;
-  padding: 8px;
-  background: #fff;
+  padding: 4px 8px;
+  background: #eae4e4;
   border-bottom: 1px solid #ddd;
-  z-index: 1000;
+  z-index: 2000; /* 🆕 CLAVE: Subir todo el header por encima del sidebar (1000) */
 }
 
 #buscador-wrap { 
-    position: relative; flex: 1;
+  align-self: center;
+  position: relative; 
+  flex: 1;
+  z-index: 2000; /* 🆕 CLAVE: Asegurar que el contenedor del buscador esté arriba */
 }
+
+
 
 #buscador {
   width: 100%;
@@ -24,6 +29,7 @@
   border: 1px solid #ccc;
   border-radius: 6px;
 }
+
 
 #resultados-busqueda {
   position: absolute;
@@ -37,6 +43,8 @@
   list-style: none;
   margin: 0; padding: 0;
   display: none;
+  z-index: 2001; /* 🆕 CLAVE: Por encima de absolutamente todo */
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 #resultados-busqueda li {
@@ -154,6 +162,7 @@
   display: flex;
   flex-direction: column;
   max-height: calc(100vh - 80px);
+  touch-action: pan-y;
 }
 
 /* 🔑 CUANDO ESTÁ CERRADA: solo muestra el header */
@@ -197,6 +206,9 @@
   overflow-y: auto;
   flex: 1;
   transition: opacity 0.2s ease;
+  max-height: 39vh;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* Ocultar la lista cuando está cerrado */
@@ -222,8 +234,9 @@
 
 /* Mini pines para la lista */
 .ubicacion-pin {
-  width: 14px;
-  height: 14px;
+  width: 25px;
+  height: 25px;
+  align-self: center;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
   border: 2px solid #fff;
@@ -263,6 +276,193 @@
   overflow: hidden;
 }
 
+/* Estilo para los botones de acción (Copiar / Borrar) */
+.btn-accion {
+  flex: 1;
+  padding: 6px;
+  font-size: 11px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background: #fafafa;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.btn-accion:hover {
+  background: #e9ecef;
+}
+
+.btn-accion.btn-borrar:hover {
+  background: #fee2e2; /* Rojo suave al pasar el mouse por borrar */
+}
+
+/* Botón de borrar en la lista lateral */
+.btn-borrar-mini {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: background 0.2s;
+  align-self: center;
+}
+
+.btn-borrar-mini:hover {
+  background: #fee2e2;
+}
+
+#form-grupo{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+#selector-grupos {
+  padding: 6px;
+  font-size: 14px;
+  border-radius: 25px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+}
+
+/* Botón editar emoji en el popup de búsqueda */
+.btn-editar-emoji {
+  width: 100%;
+  padding: 8px;
+  background: #f8f9fa;
+  color: #333;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-top: 8px;
+  font-size: 13px;
+  transition: background 0.2s;
+}
+.btn-editar-emoji:hover { background: #e9ecef; }
+
+/* Modal Overlay */
+.modal-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(0,0,0,0.5); z-index: 2000;
+  display: flex; align-items: center; justify-content: center;
+}
+
+/* Modal Content */
+.modal-content {
+  background: #fff; border-radius: 12px; width: 90%; max-width: 400px;
+  max-height: 80vh; display: flex; flex-direction: column;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.modal-header {
+  padding: 16px; border-bottom: 1px solid #eee; position: relative;
+}
+.modal-header h3 { margin: 0 0 4px 0; font-size: 16px; }
+.modal-direccion { margin: 0; font-size: 12px; color: #666; }
+.modal-close {
+  position: absolute; top: 12px; right: 12px; background: none; border: none;
+  font-size: 20px; cursor: pointer; color: #666;
+}
+
+.modal-body { padding: 16px; overflow-y: auto; }
+
+.emoji-input {
+  width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 6px;
+  font-size: 14px; margin-bottom: 16px; box-sizing: border-box;
+}
+
+/* Grilla de Emojis */
+.emoji-grilla {
+  display: grid; grid-template-columns: repeat(6, 1fr);
+}
+
+.emoji-item {
+  font-size: 24px; text-align: center; padding: 8px; border-radius: 6px;
+  cursor: pointer; transition: background 0.2s, transform 0.1s;
+  user-select: none;
+}
+.emoji-item:hover { background: #f0f0f0; transform: scale(1.1); }
+
+/* Estilo del marcador con emoji */
+.marker-con-emoji {
+  position: relative;
+}
+.marker-emoji-text {
+  position: absolute; top: -22px; left: 50%; transform: translateX(-50%);
+  font-size: 18px; line-height: 1; pointer-events: none;
+  text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+}
+
+/* Contenedor custom para evitar el fondo blanco de Leaflet */
+.marker-custom {
+  background: transparent !important;
+  border: none !important;
+}
+
+/* Marcadores de colores */
+.marker-pin {
+  width: 28px; 
+  height: 40px;
+  display: flex; 
+  align-items: flex-start; 
+  justify-content: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  position: relative;
+  padding-top: 4px; /* Espacio para el emoji */
+}
+
+.marker-pin::before {
+  content: "";
+  display: block;
+  width: 22px; 
+  height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,.3);
+}
+
+.marker-rojo::before    { background: #e74c3c; }
+.marker-bordo::before   { background: #6a0dad; }
+.marker-verde::before   { background: #27ae60; }
+.marker-amarillo::before{ background: #f1c40f; }
+
+/* 🆕 Emoji DENTRO del pin, centrado */
+.marker-emoji-inner {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  line-height: 1;
+  z-index: 2;
+  pointer-events: none;
+  text-shadow: 0 0 2px rgba(255,255,255,0.9);
+}
+
+/* Animación para el mensaje de "Copiado" */
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+  15% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  85% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-20px); }
+}
+
+/* Mejora visual para indicar que se puede mantener apretado */
+.ubicacion-info {
+  cursor: context-menu; /* Cambia el cursor para indicar acción especial */
+  transition: background-color 0.2s;
+}
+
+.ubicacion-info:active {
+  background-color: #f0fdf4; /* Verde muy suave al presionar */
+}
+
 /* Responsive para móviles */
 @media (max-width: 600px) {
   #sidebar-ubicaciones {
@@ -275,5 +475,44 @@
   #sidebar-ubicaciones.sidebar-cerrada {
     width: 100%;
     max-height: 48px;
+  }
+  .popup-lugar { 
+    min-width: 180px; 
+    max-width: 240px; /* Evita que se estire demasiado */
+  }
+  
+  .popup-foto {
+    height: 90px; /* Foto más chica para ahorrar espacio vertical */
+  }
+  
+  .popup-nombre { 
+    font-size: 13px; 
+    margin-bottom: 2px;
+  }
+  
+  .popup-direccion, .popup-horario {
+    font-size: 11px;
+    margin: 1px 0;
+  }
+  
+  .estados { 
+    gap: 2px; 
+    margin-top: 6px;
+  }
+  
+  .estado-btn {
+    font-size: 10px;
+    padding: 4px 2px;
+  }
+  
+  .toggle-todos {
+    font-size: 10px;
+    margin-top: 6px;
+  }
+  
+  .btn-agregar {
+    padding: 6px;
+    font-size: 12px;
+    margin-top: 6px;
   }
 }

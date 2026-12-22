@@ -145,6 +145,7 @@ def agregar_lugar():
                 "direccion": data.get("direccion", ""),
                 "horario": data.get("horario", ""),
                 "foto_url": data.get("foto_url", ""),
+                "emoji": data.get("emoji", ""),
             }
         )
         print("✅ LUGAR CREADO EN DB:", lugar)
@@ -153,6 +154,27 @@ def agregar_lugar():
     except Exception as e:
         print("❌ ERROR EN DB:", str(e))
         return jsonify({"ok": False, "error": str(e)}), 500 
+
+
+@app.route("/api/lugares/<int:lugar_id>/emoji", methods=["PATCH"])
+@login_requerido
+def editar_emoji_lugar(lugar_id):
+    codigo = session.get("grupo_actual")
+    usuario = usuario_actual()
+    
+    if not codigo or not db.es_integrante(codigo, usuario["email"]):
+        return jsonify({"ok": False, "error": "No autorizado"}), 403
+    
+    data = request.get_json() or {}
+    nuevo_emoji = data.get("emoji", "")
+    
+    try:
+        db.actualizar_emoji_lugar(lugar_id, usuario["email"], nuevo_emoji)
+        return jsonify({"ok": True, "emoji": nuevo_emoji})
+    except PermissionError as e:
+        return jsonify({"ok": False, "error": str(e)}), 403
+    except Exception as e:
+        return jsonify({"ok": False, "error": str(e)}), 500
 
 @app.route("/api/lugares/<int:lugar_id>/estado", methods=["POST"])
 @login_requerido
@@ -245,4 +267,22 @@ def obtener_foto():
             
     except Exception as e:
         print(f"❌ Excepción en Python: {str(e)}")
+        return jsonify({"ok": False, "error": str(e)}), 500
+
+@app.route("/api/lugares/<int:lugar_id>", methods=["DELETE"])
+@login_requerido
+def eliminar_lugar(lugar_id):
+    codigo = session.get("grupo_actual")
+    usuario = usuario_actual()
+    
+    if not codigo or not db.es_integrante(codigo, usuario["email"]):
+        return jsonify({"ok": False, "error": "No autorizado"}), 403
+    
+    try:
+        # db.borrar_lugar ya valida que el email coincida con el creador
+        db.borrar_lugar(lugar_id, usuario["email"])
+        return jsonify({"ok": True})
+    except PermissionError:
+        return jsonify({"ok": False, "error": "Solo quien creó el lugar puede borrarlo"}), 403
+    except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
