@@ -1,37 +1,80 @@
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <title>Prueba</title>
-</head>
-<body>
-  {% if usuario %}
-    <p>Hola {{ usuario.nombre }} ({{ usuario.email }})</p>
-    <form action="{{ url_for('auth.logout') }}" method="post">
-      <button>Cerrar sesión</button>
+{% extends "base.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/mapa.css') }}"/>
+{% endblock %}
+
+{% block content %}
+<div id="mapa-app">
+  <!-- Barra superior: grupo + buscador -->
+  <header id="barra-superior">
+    <form id="form-grupo" method="post" action="{{ url_for('usar_grupo', codigo=actual) }}">
+      <select name="dummy" id="selector-grupos" onchange="cambiarGrupo(this.value)">
+        {% for g in grupos %}
+          <option value="{{ g }}" {% if g == actual %}selected{% endif %}>{{ g }}</option>
+        {% endfor %}
+      </select>
     </form>
 
-    {% if error %}
-      <p>Error de base de datos: {{ error }}</p>
-    {% else %}
-      <p>Conexión a la base de datos OK</p>
-    {% endif %}
+    <div id="buscador-wrap">
+      <input id="buscador" type="search" placeholder="Buscar lugar..." autocomplete="off"/>
+      <ul id="resultados-busqueda"></ul>
+    </div>
+  </header>
 
-    <h3>Mis grupos</h3>
-    <ul>
-      {% for codigo in grupos %}
-        <li>{{ codigo }}</li>
-      {% else %}
-        <li>Todavía no tienes grupos</li>
-      {% endfor %}
-    </ul>
+    <!-- El mapa ocupa el resto -->
+  <div id="mapa">
+    <!-- 🆕 BARRA LATERAL DESPLEGABLE -->
+    <aside id="sidebar-ubicaciones" class="sidebar-cerrada">
+      <div class="sidebar-header" onclick="toggleSidebar()">
+        <span>Ubicaciones</span>
+        <span id="sidebar-toggle-icon">+</span>
+      </div>
+      <ul id="lista-ubicaciones">
+        <!-- Se llena dinámicamente con JS -->
+      </ul>
+    </aside>
+  </div>
+</div>
 
-    <form action="{{ url_for('crear_grupo') }}" method="post">
-      <input type="password" name="password" placeholder="Contraseña del grupo" minlength="6" required>
-      <button>Crear grupo</button>
-    </form>
-  {% else %}
-    <a href="{{ url_for('auth.login') }}">Entrar con Google</a>
-  {% endif %}
-</body>
-</html>
+<!-- Popup de lugar (para resultados del buscador) -->
+<template id="tpl-popup-lugar">
+  <div class="popup-lugar">
+    <img class="popup-foto" src="" alt="Foto del lugar"/>
+    <h3 class="popup-nombre"></h3>
+    <p class="popup-direccion"></p>
+    <p class="popup-horario"></p>
+    <div class="popup-acciones">
+      <button class="btn-agregar">Agregar al grupo</button>
+    </div>
+  </div>
+</template>
+
+<!-- Popup de lugar (para lugares ya agregados al grupo) -->
+<template id="tpl-popup-grupo">
+  <div class="popup-lugar popup-grupo">
+    <img class="popup-foto" src="" alt="Foto del lugar"/>
+    <h3 class="popup-nombre"></h3>
+    <p class="popup-direccion"></p>
+    <p class="popup-horario"></p>
+    <div class="estados">
+      <button data-estado="por_visitar" class="estado-btn">No visitado</button>
+      <button data-estado="visitado"     class="estado-btn">Visitado</button>
+      <button data-estado="volver"       class="estado-btn">Volver</button>
+    </div>
+    <label class="toggle-todos">
+      <input type="checkbox" class="chk-todos"/>
+      <span>Marcar para todos</span>
+    </label>
+  </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  window.GRUPO_ACTUAL = {{ actual | tojson }};
+</script>
+<script src="{{ url_for('static', filename='js/mapa.js') }}"></script>
+{% endblock %}

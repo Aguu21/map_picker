@@ -1,0 +1,22 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Grupos</title>
+
+{% for mensaje in get_flashed_messages() %}
+  <p>{{ mensaje }}</p>
+{% endfor %}
+
+<h3>Crear grupo</h3>
+<form action="{{ url_for('crear_grupo') }}" method="post">
+  <input type="password" name="password" placeholder="Contraseña" minlength="6" required>
+  <button>Crear</button>
+</form>
+
+<h3>Unirse a un grupo</h3>
+<form action="{{ url_for('unirse') }}" method="post">
+  <input name="codigo" placeholder="Código" required>
+  <input type="password" name="password" placeholder="Contraseña" required>
+  <button>Unirme</button>
+</form>
+
+<a href="{{ url_for('index') }}">Volver</a>

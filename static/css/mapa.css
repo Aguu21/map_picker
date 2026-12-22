@@ -1,0 +1,279 @@
+#mapa-app {
+  position: relative;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+#barra-superior {
+  display: flex;
+  gap: 10px;
+  padding: 8px;
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  z-index: 1000;
+}
+
+#buscador-wrap { 
+    position: relative; flex: 1;
+}
+
+#buscador {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#resultados-busqueda {
+  position: absolute;
+  top: 100%;
+  left: 0; right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 0 0 6px 6px;
+  max-height: 300px;
+  overflow-y: auto;
+  list-style: none;
+  margin: 0; padding: 0;
+  display: none;
+}
+
+#resultados-busqueda li {
+  padding: 8px 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #eee;
+}
+
+#resultados-busqueda li:hover { 
+    background: #f5f5f5; 
+}
+
+#mapa { 
+    flex: 1;
+}
+
+/* Marcadores de colores */
+.marker-pin {
+  width: 28px; height: 40px;
+  display: flex; align-items: center; justify-content: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.marker-pin::before {
+  content: "";
+  display: block;
+  width: 22px; height: 22px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 2px 4px rgba(0,0,0,.3);
+}
+
+.marker-rojo::before    { background: #e74c3c; } /* buscador */
+.marker-bordo::before   { background: #6a0dad; } /* no visitado */
+.marker-verde::before   { background: #27ae60; } /* visitado */
+.marker-amarillo::before{ background: #f1c40f; } /* volver */
+
+/* Popup */
+
+.popup-lugar { 
+    min-width: 220px;
+}
+
+.popup-foto {
+  width: 100%; height: 120px; 
+  object-fit: cover;
+  border-radius: 4px; 
+  margin-bottom: 6px;
+  background: #eee;
+}
+
+.popup-nombre { 
+    margin: 0 0 4px; 
+    font-size: 15px;
+}
+
+.popup-direccion, .popup-horario {
+  margin: 2px 0;
+  font-size: 12px;
+  color: #555;
+}
+
+.estados { 
+    display: flex; 
+    gap: 4px; 
+    margin-top: 8px;
+}
+
+.estado-btn {
+  flex: 1; 
+  padding: 6px; 
+  font-size: 11px;
+  border: 1px solid #ccc; border-radius: 4px;
+  background: #fafafa; 
+  cursor: pointer;
+}
+
+.estado-btn.activa { 
+    background: #333;
+    color: #fff;
+    border-color: #333;
+}
+
+.toggle-todos {
+  display: flex; align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+.btn-agregar {
+  width: 100%; 
+  padding: 8px;
+  background: #6a0dad; 
+  color: #fff;
+  border: none; border-radius: 4px; 
+  cursor: pointer;
+  margin-top: 8px;
+}
+
+/* --- BARRA LATERAL DE UBICACIONES --- */
+#sidebar-ubicaciones {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 300px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  transition: width 0.3s ease, max-height 0.3s ease;
+  overflow: hidden; /* 🔑 CLAVE: oculta el contenido que se sale */
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 80px);
+}
+
+/* 🔑 CUANDO ESTÁ CERRADA: solo muestra el header */
+#sidebar-ubicaciones.sidebar-cerrada {
+  width: 160px;
+  max-height: 48px; /* Altura del header solamente */
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: #f8f9fa;
+  border-bottom: 1px solid #eee;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+  color: #333;
+  user-select: none;
+  flex-shrink: 0; /* 🔑 El header nunca se encoge */
+  height: 48px; /* Altura fija del header */
+  box-sizing: border-box;
+}
+
+.sidebar-header:hover {
+  background: #e9ecef;
+}
+
+#sidebar-toggle-icon {
+  font-size: 18px;
+  font-weight: bold;
+  color: #6a0dad;
+  transition: transform 0.3s ease;
+}
+
+#lista-ubicaciones {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  flex: 1;
+  transition: opacity 0.2s ease;
+}
+
+/* Ocultar la lista cuando está cerrado */
+#sidebar-ubicaciones.sidebar-cerrada #lista-ubicaciones {
+  opacity: 0;
+  pointer-events: none;
+  height: 0; /* 🔑 CLAVE: forzar altura 0 */
+  overflow: hidden;
+}
+
+.ubicacion-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.ubicacion-item:hover {
+  background: #f5f5f5;
+}
+
+/* Mini pines para la lista */
+.ubicacion-pin {
+  width: 14px;
+  height: 14px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+  margin-right: 12px;
+  margin-top: 4px;
+  flex-shrink: 0;
+}
+
+.pin-bordo { background: #6a0dad; }
+.pin-verde { background: #27ae60; }
+.pin-amarillo { background: #f1c40f; }
+
+.ubicacion-info {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  flex: 1;
+}
+
+.ubicacion-titulo {
+  font-weight: 600;
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ubicacion-direccion {
+  font-size: 12px;
+  color: #666;
+  margin-top: 2px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+  #sidebar-ubicaciones {
+    width: 100%;
+    right: 0;
+    top: 0;
+    border-radius: 0;
+    max-height: 50vh;
+  }
+  #sidebar-ubicaciones.sidebar-cerrada {
+    width: 100%;
+    max-height: 48px;
+  }
+}
