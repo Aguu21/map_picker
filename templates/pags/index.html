@@ -88,6 +88,70 @@
     </div>
   </div>
 </div>
+<!-- 🆕 MODAL CREAR GRUPO -->
+<div id="modal-crear-grupo" class="modal-overlay" style="display: none;">
+  <div class="modal-content modal-small">
+    <div class="modal-header">
+      <h3>Crear nuevo grupo</h3>
+      <button class="modal-close" onclick="cerrarModal('modal-crear-grupo')">✕</button>
+    </div>
+    <form method="post" action="{{ url_for('crear_grupo') }}">
+      <div class="modal-body">
+        <label class="modal-label">Contraseña del grupo</label>
+        <input type="password" name="password" class="modal-input" placeholder="Mínimo 6 caracteres" required minlength="6"/>
+        <p class="modal-hint">Se generará un código único para compartir con tus amigos.</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modal-crear-grupo')">Cancelar</button>
+        <button type="submit" class="btn-modal-confirm">Crear</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- 🆕 MODAL UNIRSE A GRUPO -->
+<div id="modal-unirse" class="modal-overlay" style="display: none;">
+  <div class="modal-content modal-small">
+    <div class="modal-header">
+      <h3>Unirse a un grupo</h3>
+      <button class="modal-close" onclick="cerrarModal('modal-unirse')">✕</button>
+    </div>
+    <form method="post" action="{{ url_for('unirse') }}">
+      <div class="modal-body">
+        <label class="modal-label">Código del grupo</label>
+        <input type="text" name="codigo" class="modal-input" placeholder="Ej: A1B2C3D4" required maxlength="8" style="text-transform: uppercase;"/>
+        <label class="modal-label">Contraseña</label>
+        <input type="password" name="password" class="modal-input" placeholder="Contraseña del grupo" required/>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn-modal-cancel" onclick="cerrarModal('modal-unirse')">Cancelar</button>
+        <button type="submit" class="btn-modal-confirm">Unirme</button>
+      </div>
+    </form>
+  </div>
+</div>
+<!-- 🆕 BOTÓN FLOTANTE (FAB) - debe estar al final del content -->
+<div id="fab-container">
+  <button id="fab-main" onclick="toggleFabMenu(event)" title="Menú">
+    <span id="fab-icon">⚙️</span>
+  </button>
+  <div id="fab-menu">
+    <button class="fab-option" onclick="abrirModalCrearGrupo()">
+      <span>➕</span><span class="fab-label">Crear grupo</span>
+    </button>
+    <button class="fab-option" onclick="abrirModalUnirse()">
+      <span>🔗</span><span class="fab-label">Unirse</span>
+    </button>
+    <button class="fab-option fab-danger" onclick="borrarGrupoActual()">
+      <span>🗑️</span><span class="fab-label">Borrar grupo</span>
+    </button>
+    <button class="fab-option fab-danger" onclick="realizarLogout()" title="Cerrar sesión">
+      <span>🚪</span><span class="fab-label">Salir</span>
+    </button>
+  </div>
+</div>
+<!-- Formulario oculto para hacer logout por POST (requerido por auth.py) -->
+<form id="form-logout-oculto" action="{{ url_for('auth.logout') }}" method="POST" style="display: none;"></form>
 {% endblock %}
 
 {% block scripts %}

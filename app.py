@@ -286,3 +286,8 @@ def eliminar_lugar(lugar_id):
         return jsonify({"ok": False, "error": "Solo quien creó el lugar puede borrarlo"}), 403
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
+
+@app.route("/logout")
+def logout():
+    session.clear()
+    return redirect(url_for("index"))

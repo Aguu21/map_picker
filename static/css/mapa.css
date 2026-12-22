@@ -463,6 +463,318 @@
   background-color: #f0fdf4; /* Verde muy suave al presionar */
 }
 
+/* =========================================
+   BOTÓN FLOTANTE (FAB)
+   ========================================= */
+#fab-container {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 1500;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+#fab-main {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #6a0dad;
+  color: #fff;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(106, 13, 173, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s, background 0.2s;
+}
+
+#fab-main:hover {
+  background: #5a0ba0;
+  transform: scale(1.05);
+}
+
+#fab-main.abierto #fab-icon {
+  transform: rotate(45deg);
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+#fab-icon {
+  display: inline-block;
+  transition: transform 0.3s;
+}
+
+#fab-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(20px);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+#fab-menu.abierto {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.fab-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 28px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  cursor: pointer;
+  font-size: 14px;
+  color: #333;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.fab-option:hover {
+  background: #f5f5f5;
+  transform: translateX(4px);
+}
+
+.fab-option span:first-child {
+  font-size: 18px;
+}
+
+.fab-option.fab-danger {
+  color: #e74c3c;
+}
+
+.fab-option.fab-danger:hover {
+  background: #fee2e2;
+}
+
+.fab-label {
+  font-weight: 500;
+}
+
+/* Responsive del FAB para móviles */
+@media (max-width: 600px) {
+  #fab-container {
+    bottom: 15px;
+    left: 15px;
+  }
+  .fab-label {
+    display: none; /* En móvil solo mostrar el ícono */
+  }
+  .fab-option {
+    padding: 10px;
+    border-radius: 50%;
+  }
+}
+
+/* =========================================
+   MODALES (Crear / Unirse a Grupo)
+   ========================================= */
+
+/* Fondo oscuro semitransparente que cubre toda la pantalla */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(2px); /* Efecto de desenfoque sutil en el fondo */
+  z-index: 3000; /* Por encima del mapa, sidebar y FAB */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Tarjeta del modal */
+.modal-content {
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  width: 100%;
+  max-width: 400px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: slideUpModal 0.3s ease-out;
+}
+
+@keyframes slideUpModal {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.modal-small {
+  max-width: 380px;
+}
+
+/* Encabezado del modal */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid #eee;
+  background: #fafafa;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #202124;
+}
+
+.modal-close {
+  background: transparent;
+  border: none;
+  font-size: 22px;
+  color: #666;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 50%;
+  transition: background 0.2s, color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  background: #e9ecef;
+  color: #333;
+}
+
+/* Cuerpo del modal */
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.modal-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 6px;
+  margin-top: 16px;
+}
+
+.modal-label:first-child {
+  margin-top: 0;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1.5px solid #dadce0;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #202124;
+  background: #fff;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.modal-input:focus {
+  outline: none;
+  border-color: #6a0dad;
+  box-shadow: 0 0 0 3px rgba(106, 13, 173, 0.1);
+}
+
+.modal-input::placeholder {
+  color: #9aa0a6;
+}
+
+.modal-hint {
+  font-size: 12px;
+  color: #5f6368;
+  margin-top: 8px;
+  line-height: 1.4;
+}
+
+/* Pie del modal (botones) */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid #eee;
+  background: #fafafa;
+}
+
+.btn-modal-cancel,
+.btn-modal-confirm {
+  padding: 9px 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  border: none;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn-modal-cancel {
+  background: transparent;
+  color: #5f6368;
+}
+
+.btn-modal-cancel:hover {
+  background: #e9ecef;
+  color: #202124;
+}
+
+.btn-modal-confirm {
+  background: #6a0dad;
+  color: #ffffff;
+}
+
+.btn-modal-confirm:hover {
+  background: #5a0ba0;
+}
+
+.btn-modal-cancel:active,
+.btn-modal-confirm:active {
+  transform: scale(0.97);
+}
+
+/* Ajuste responsive para celulares */
+@media (max-width: 480px) {
+  .modal-overlay {
+    padding: 12px;
+    align-items: flex-end; /* En móviles, que aparezca desde abajo */
+  }
+  
+  .modal-content {
+    border-radius: 16px 16px 0 0;
+    max-height: 90vh;
+    animation: slideUpMobile 0.3s ease-out;
+  }
+  
+  @keyframes slideUpMobile {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+  }
+}
+
 /* Responsive para móviles */
 @media (max-width: 600px) {
   #sidebar-ubicaciones {

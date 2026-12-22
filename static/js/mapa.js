@@ -70,6 +70,64 @@ document.addEventListener('DOMContentLoaded', function() {
       }, { passive: true }); // passive: true mejora el rendimiento del scroll en móviles
     }
 
+    window.realizarLogout = function() {
+      // Cierra el menú primero
+      document.getElementById('fab-menu').classList.remove('abierto');
+      document.getElementById('fab-main').classList.remove('abierto');
+      
+      // Envía el formulario oculto que hace el POST a /logout
+      document.getElementById('form-logout-oculto').submit();
+    };
+
+    // --- FAB MENU ---
+    window.toggleFabMenu = function(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('fab-menu');
+      const main = document.getElementById('fab-main');
+      menu.classList.toggle('abierto');
+      main.classList.toggle('abierto');
+    };
+
+    // Cerrar el menú FAB al hacer clic fuera
+    document.addEventListener('click', (e) => {
+      const fab = document.getElementById('fab-container');
+      if (fab && !fab.contains(e.target)) {
+        document.getElementById('fab-menu').classList.remove('abierto');
+        document.getElementById('fab-main').classList.remove('abierto');
+      }
+    });
+
+    window.abrirModalCrearGrupo = function() {
+      document.getElementById('fab-menu').classList.remove('abierto');
+      document.getElementById('fab-main').classList.remove('abierto');
+      document.getElementById('modal-crear-grupo').style.display = 'flex';
+    };
+
+    window.abrirModalUnirse = function() {
+      document.getElementById('fab-menu').classList.remove('abierto');
+      document.getElementById('fab-main').classList.remove('abierto');
+      document.getElementById('modal-unirse').style.display = 'flex';
+    };
+
+    window.cerrarModal = function(id) {
+      document.getElementById(id).style.display = 'none';
+    };
+
+    window.borrarGrupoActual = function() {
+      document.getElementById('fab-menu').classList.remove('abierto');
+      document.getElementById('fab-main').classList.remove('abierto');
+      
+      const grupo = window.GRUPO_ACTUAL;
+      if (!confirm(`¿Estás seguro de que quieres BORRAR permanentemente el grupo "${grupo}"?\n\nEsta acción no se puede deshacer.`)) {
+        return;
+      }
+      
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = `/grupos/${encodeURIComponent(grupo)}/borrar`;
+      document.body.appendChild(form);
+      form.submit();
+    };
     
     // --- SIDEBAR ---
     window.toggleSidebar = function(event) {

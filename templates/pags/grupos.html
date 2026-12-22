@@ -1,22 +1,83 @@
-<!doctype html>
-<meta charset="utf-8">
-<title>Grupos</title>
+{% extends "base.html" %}
 
-{% for mensaje in get_flashed_messages() %}
-  <p>{{ mensaje }}</p>
-{% endfor %}
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/grupos.css') }}"/>
+{% endblock %}
 
-<h3>Crear grupo</h3>
-<form action="{{ url_for('crear_grupo') }}" method="post">
-  <input type="password" name="password" placeholder="Contraseña" minlength="6" required>
-  <button>Crear</button>
-</form>
+{% block content %}
+<div class="grupos-wrapper">
+  <div class="grupos-card">
+    
+    <!-- Encabezado -->
+    <div class="grupos-header">
+      <div class="grupos-logo">👥</div>
+      <h1>Gestionar Grupos</h1>
+      <p class="grupos-subtitle">Crea un nuevo espacio o únete a uno existente</p>
+    </div>
 
-<h3>Unirse a un grupo</h3>
-<form action="{{ url_for('unirse') }}" method="post">
-  <input name="codigo" placeholder="Código" required>
-  <input type="password" name="password" placeholder="Contraseña" required>
-  <button>Unirme</button>
-</form>
+    <!-- Mensajes Flash (Errores o Éxitos) -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-container">
+          {% for category, message in messages %}
+            <div class="flash-alert flash-{{ category or 'info' }}">
+              {{ message }}
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
 
-<a href="{{ url_for('index') }}">Volver</a>
+    <!-- Cuerpo con los dos formularios -->
+    <div class="grupos-body">
+      
+      <!-- Formulario 1: Crear -->
+      <form action="{{ url_for('crear_grupo') }}" method="post" class="grupo-form">
+        <h2 class="form-title">➕ Crear un nuevo grupo</h2>
+        <div class="form-group">
+          <label for="crear-password">Contraseña del grupo</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="crear-password" name="password" placeholder="Mínimo 6 caracteres" minlength="6" required>
+          </div>
+          <p class="form-hint">Se generará un código único automáticamente para compartir.</p>
+        </div>
+        <button type="submit" class="btn-primary">Crear Grupo</button>
+      </form>
+
+      <!-- Divisor visual -->
+      <div class="divider">
+        <span>o</span>
+      </div>
+
+      <!-- Formulario 2: Unirse -->
+      <form action="{{ url_for('unirse') }}" method="post" class="grupo-form">
+        <h2 class="form-title">🔗 Unirse a un grupo existente</h2>
+        <div class="form-group">
+          <label for="unirse-codigo">Código del grupo</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔑</span>
+            <!-- style="text-transform: uppercase" ayuda a que se vea como un código -->
+            <input type="text" id="unirse-codigo" name="codigo" placeholder="Ej: A1B2C3D4" required maxlength="8" style="text-transform: uppercase; letter-spacing: 1px;">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="unirse-password">Contraseña</label>
+          <div class="input-with-icon">
+            <span class="input-icon">🔒</span>
+            <input type="password" id="unirse-password" name="password" placeholder="Contraseña del grupo" required>
+          </div>
+        </div>
+        <button type="submit" class="btn-secondary">Unirme al Grupo</button>
+      </form>
+
+    </div>
+
+    <!-- Pie de página -->
+    <div class="grupos-footer">
+      <a href="{{ url_for('index') }}" class="btn-link">← Volver al mapa</a>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
